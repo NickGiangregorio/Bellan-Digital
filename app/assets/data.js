@@ -10,16 +10,16 @@ const DATA = {
   },
 
   roster: [
-    { num: 7, name: "Jalen Ortiz", pos: "SS", bats: "R", throws: "R", grad: 2027, avg: .341 },
+    { num: 7, name: "Jalen Ortiz", pos: "SS", bats: "R", throws: "R", grad: 2027, avg: .345 },
     { num: 21, name: "Marcus Webb", pos: "P/1B", bats: "L", throws: "L", grad: 2026, avg: .298 },
-    { num: 3, name: "Devon Price", pos: "OF", bats: "R", throws: "R", grad: 2028, avg: .312 },
-    { num: 15, name: "Casey Nguyen", pos: "C", bats: "R", throws: "R", grad: 2027, avg: .276 },
-    { num: 9, name: "Tyler Brooks", pos: "2B", bats: "S", throws: "R", grad: 2026, avg: .289 },
+    { num: 3, name: "Devon Price", pos: "OF", bats: "R", throws: "R", grad: 2028, avg: .311 },
+    { num: 15, name: "Casey Nguyen", pos: "C", bats: "R", throws: "R", grad: 2027, avg: .275 },
+    { num: 9, name: "Tyler Brooks", pos: "2B", bats: "S", throws: "R", grad: 2026, avg: .291 },
     { num: 24, name: "Ryan Kessler", pos: "3B", bats: "R", throws: "R", grad: 2028, avg: .255 },
-    { num: 11, name: "Sam Patel", pos: "OF", bats: "L", throws: "L", grad: 2027, avg: .301 },
+    { num: 11, name: "Sam Patel", pos: "OF", bats: "L", throws: "L", grad: 2027, avg: .302 },
     { num: 18, name: "Austin Cole", pos: "P", bats: "R", throws: "R", grad: 2026, avg: .190 },
-    { num: 5, name: "Mason Diaz", pos: "1B", bats: "L", throws: "R", grad: 2028, avg: .264 },
-    { num: 30, name: "Eli Harmon", pos: "P", bats: "R", throws: "R", grad: 2027, avg: .175 },
+    { num: 5, name: "Mason Diaz", pos: "1B", bats: "L", throws: "R", grad: 2028, avg: .265 },
+    { num: 30, name: "Eli Harmon", pos: "P", bats: "R", throws: "R", grad: 2027, avg: .176 },
   ],
 
   schedule: [
@@ -32,22 +32,60 @@ const DATA = {
     { date: "Jan 14, 2027", opponent: "Lincoln Prep", location: "Home", result: "", status: "upcoming" },
   ],
 
+  /* Raw counting stats only — rate stats (AVG/OBP/SLG/ERA/WHIP/etc.) are
+     derived at render time by computeHitStats()/computePitchStats() below,
+     so there's a single source of truth and nothing can drift out of sync. */
   hitting: [
-    { name: "Jalen Ortiz", ab: 58, h: 20, hr: 3, rbi: 18, avg: .341, obp: .412, slg: .552 },
-    { name: "Devon Price", ab: 61, h: 19, hr: 1, rbi: 12, avg: .312, obp: .388, slg: .442 },
-    { name: "Sam Patel", ab: 53, h: 16, hr: 2, rbi: 14, avg: .301, obp: .375, slg: .471 },
-    { name: "Marcus Webb", ab: 47, h: 14, hr: 4, rbi: 20, avg: .298, obp: .360, slg: .596 },
-    { name: "Tyler Brooks", ab: 55, h: 16, hr: 0, rbi: 9, avg: .289, obp: .351, slg: .345 },
-    { name: "Casey Nguyen", ab: 51, h: 14, hr: 1, rbi: 11, avg: .276, obp: .340, slg: .392 },
-    { name: "Mason Diaz", ab: 49, h: 13, hr: 1, rbi: 8, avg: .264, obp: .330, slg: .367 },
-    { name: "Ryan Kessler", ab: 51, h: 13, hr: 0, rbi: 7, avg: .255, obp: .318, slg: .314 },
+    { name: "Jalen Ortiz", g: 20, pa: 66, ab: 58, r: 19, h: 20, doubles: 5, triples: 1, hr: 3, rbi: 18, bb: 6, so: 9, sb: 11, cs: 3, hbp: 1, sf: 1, sh: 0, gdp: 1 },
+    { name: "Devon Price", g: 20, pa: 68, ab: 61, r: 15, h: 19, doubles: 4, triples: 2, hr: 1, rbi: 12, bb: 5, so: 12, sb: 7, cs: 2, hbp: 1, sf: 1, sh: 0, gdp: 2 },
+    { name: "Sam Patel", g: 19, pa: 59, ab: 53, r: 13, h: 16, doubles: 3, triples: 1, hr: 2, rbi: 14, bb: 5, so: 7, sb: 5, cs: 1, hbp: 0, sf: 1, sh: 0, gdp: 1 },
+    { name: "Marcus Webb", g: 18, pa: 53, ab: 47, r: 14, h: 14, doubles: 2, triples: 0, hr: 4, rbi: 20, bb: 5, so: 11, sb: 2, cs: 0, hbp: 0, sf: 1, sh: 0, gdp: 2 },
+    { name: "Tyler Brooks", g: 20, pa: 61, ab: 55, r: 10, h: 16, doubles: 2, triples: 1, hr: 0, rbi: 9, bb: 5, so: 8, sb: 9, cs: 2, hbp: 1, sf: 0, sh: 0, gdp: 1 },
+    { name: "Casey Nguyen", g: 20, pa: 57, ab: 51, r: 8, h: 14, doubles: 3, triples: 0, hr: 1, rbi: 11, bb: 4, so: 10, sb: 1, cs: 0, hbp: 1, sf: 1, sh: 0, gdp: 3 },
+    { name: "Mason Diaz", g: 19, pa: 55, ab: 49, r: 9, h: 13, doubles: 2, triples: 0, hr: 1, rbi: 8, bb: 5, so: 13, sb: 2, cs: 1, hbp: 0, sf: 1, sh: 0, gdp: 2 },
+    { name: "Ryan Kessler", g: 20, pa: 57, ab: 51, r: 7, h: 13, doubles: 1, triples: 0, hr: 0, rbi: 7, bb: 4, so: 9, sb: 3, cs: 1, hbp: 1, sf: 1, sh: 0, gdp: 2 },
+    { name: "Austin Cole", g: 14, pa: 24, ab: 21, r: 2, h: 4, doubles: 0, triples: 0, hr: 0, rbi: 2, bb: 2, so: 8, sb: 0, cs: 0, hbp: 0, sf: 0, sh: 1, gdp: 0 },
+    { name: "Eli Harmon", g: 12, pa: 20, ab: 17, r: 1, h: 3, doubles: 0, triples: 0, hr: 0, rbi: 1, bb: 2, so: 7, sb: 0, cs: 0, hbp: 0, sf: 0, sh: 1, gdp: 0 },
   ],
 
   pitching: [
-    { name: "Marcus Webb", ip: 32.1, w: 4, l: 1, era: 2.18, so: 41, bb: 10, whip: 0.96 },
-    { name: "Austin Cole", ip: 28.0, w: 3, l: 2, era: 2.75, so: 33, bb: 14, whip: 1.11 },
-    { name: "Eli Harmon", ip: 24.2, w: 2, l: 2, era: 3.42, so: 27, bb: 16, whip: 1.26 },
-    { name: "Jalen Ortiz", ip: 9.0, w: 1, l: 0, era: 1.56, so: 12, bb: 3, whip: 0.89 },
+    { name: "Marcus Webb", g: 8, gs: 7, w: 4, l: 1, sv: 0, ip: 32.1, h: 24, r: 10, er: 8, hr: 2, bb: 10, so: 41, hbp: 2, bk: 0, wp: 3, bf: 136 },
+    { name: "Austin Cole", g: 7, gs: 6, w: 3, l: 2, sv: 0, ip: 28.0, h: 26, r: 12, er: 11, hr: 3, bb: 14, so: 33, hbp: 1, bk: 0, wp: 2, bf: 128 },
+    { name: "Eli Harmon", g: 6, gs: 5, w: 2, l: 2, sv: 0, ip: 24.2, h: 22, r: 11, er: 10, hr: 2, bb: 16, so: 27, hbp: 3, bk: 1, wp: 4, bf: 118 },
+    { name: "Jalen Ortiz", g: 3, gs: 0, w: 1, l: 0, sv: 1, ip: 9.0, h: 6, r: 2, er: 2, hr: 0, bb: 3, so: 12, hbp: 0, bk: 0, wp: 0, bf: 38 },
+  ],
+
+  hittingStatDefs: [
+    { key: "avg", label: "AVG", decimals: 3 },
+    { key: "obp", label: "OBP", decimals: 3 },
+    { key: "slg", label: "SLG", decimals: 3 },
+    { key: "ops", label: "OPS", decimals: 3 },
+    { key: "iso", label: "ISO", decimals: 3 },
+    { key: "babip", label: "BABIP", decimals: 3 },
+    { key: "h", label: "Hits", decimals: 0 },
+    { key: "hr", label: "Home Runs", decimals: 0 },
+    { key: "rbi", label: "RBI", decimals: 0 },
+    { key: "r", label: "Runs", decimals: 0 },
+    { key: "tb", label: "Total Bases", decimals: 0 },
+    { key: "bb", label: "Walks", decimals: 0 },
+    { key: "so", label: "Strikeouts", decimals: 0, lowerIsBetter: true },
+    { key: "sb", label: "Stolen Bases", decimals: 0 },
+    { key: "pa", label: "Plate Appearances", decimals: 0 },
+  ],
+
+  pitchingStatDefs: [
+    { key: "era", label: "ERA", decimals: 2, lowerIsBetter: true },
+    { key: "whip", label: "WHIP", decimals: 2, lowerIsBetter: true },
+    { key: "fip", label: "FIP", decimals: 2, lowerIsBetter: true },
+    { key: "so", label: "Strikeouts", decimals: 0 },
+    { key: "k9", label: "K/9", decimals: 2 },
+    { key: "bb9", label: "BB/9", decimals: 2, lowerIsBetter: true },
+    { key: "h9", label: "H/9", decimals: 2, lowerIsBetter: true },
+    { key: "hr9", label: "HR/9", decimals: 2, lowerIsBetter: true },
+    { key: "kbb", label: "K/BB", decimals: 2 },
+    { key: "w", label: "Wins", decimals: 0 },
+    { key: "sv", label: "Saves", decimals: 0 },
+    { key: "bb", label: "Walks", decimals: 0, lowerIsBetter: true },
   ],
 
   opponentRosters: [
@@ -150,3 +188,40 @@ const DATA = {
     { batter: "Tyler Brooks", type: "Out", x: 210, y: 195 },
   ],
 };
+
+/* ---- Derived MLB-style rate stats, computed from the raw counting stats above ---- */
+
+/* Converts a baseball-notation IP (e.g. 24.2 == 24 and 2/3 innings) into outs recorded. */
+function ipToOuts(ip) {
+  const whole = Math.trunc(ip);
+  const frac = Math.round((ip - whole) * 10); // .0 / .1 / .2 only
+  return whole * 3 + frac;
+}
+
+function computeHitStats(p) {
+  const singles = p.h - p.doubles - p.triples - p.hr;
+  const tb = singles + p.doubles * 2 + p.triples * 3 + p.hr * 4;
+  const avg = p.ab ? p.h / p.ab : 0;
+  const obpDen = p.ab + p.bb + p.hbp + p.sf;
+  const obp = obpDen ? (p.h + p.bb + p.hbp) / obpDen : 0;
+  const slg = p.ab ? tb / p.ab : 0;
+  const ops = obp + slg;
+  const iso = slg - avg;
+  const babipDen = p.ab - p.so - p.hr + p.sf;
+  const babip = babipDen > 0 ? (p.h - p.hr) / babipDen : 0;
+  return { ...p, singles, tb, avg, obp, slg, ops, iso, babip };
+}
+
+function computePitchStats(p) {
+  const outs = ipToOuts(p.ip);
+  const ipReal = outs / 3;
+  const era = ipReal ? (p.er * 9) / ipReal : 0;
+  const whip = ipReal ? (p.bb + p.h) / ipReal : 0;
+  const k9 = ipReal ? (p.so * 9) / ipReal : 0;
+  const bb9 = ipReal ? (p.bb * 9) / ipReal : 0;
+  const h9 = ipReal ? (p.h * 9) / ipReal : 0;
+  const hr9 = ipReal ? (p.hr * 9) / ipReal : 0;
+  const kbb = p.bb ? p.so / p.bb : p.so;
+  const fip = ipReal ? (13 * p.hr + 3 * (p.bb + p.hbp) - 2 * p.so) / ipReal + 3.1 : 0;
+  return { ...p, outs, ipReal, era, whip, k9, bb9, h9, hr9, kbb, fip };
+}

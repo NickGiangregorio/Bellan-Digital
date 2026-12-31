@@ -5,7 +5,8 @@ const TITLES = {
   team: "My Team",
   "player-stats": "Player Statistics",
   schedule: "Schedule",
-  live: "Live Game Tracker",
+  "live-hitting": "Live Hitting Tracker",
+  "live-pitching": "Live Pitching Tracker",
   hitting: "Hitting",
   pitching: "Pitching",
   "opponent-rosters": "Opponent Rosters",
@@ -40,11 +41,14 @@ const Views = {
   overview() {
     const t = DATA.team;
     const recentGames = DATA.schedule.filter((g) => g.status === "final").slice(-4).reverse();
+    const hitters = DATA.hitting.map(computeHitStats);
+    const teamAvg = hitters.reduce((s, p) => s + p.h, 0) / hitters.reduce((s, p) => s + p.ab, 0);
+    const topPerformers = [...hitters].sort((a, b) => b.avg - a.avg).slice(0, 4);
     return `
       <div class="grid-stats">
         ${statCard("Record", `${t.record.wins}-${t.record.losses}`, t.division, "flag")}
         ${statCard("Current Streak", t.streak, "Last 4 games", "trending-up")}
-        ${statCard("Team Batting Avg", ".288", "+.012 vs last month", "bar-chart")}
+        ${statCard("Team Batting Avg", teamAvg.toFixed(3), "Season to date", "bar-chart")}
         ${statCard("Next Game", t.nextGame.opponent, `${t.nextGame.date} · ${t.nextGame.location}`, "calendar")}
       </div>
 
@@ -66,7 +70,7 @@ const Views = {
 
         ${card("Top Performers", `
           <ul class="leader-list">
-            ${DATA.hitting.slice(0,4).map((p,i) => `
+            ${topPerformers.map((p,i) => `
               <li>
                 <span class="leader-rank">${i+1}</span>
                 <span class="leader-name">${p.name}</span>
@@ -83,7 +87,7 @@ const Views = {
           <strong>${t.nextGame.opponent}</strong> on ${t.nextGame.date}. Review the scouting report
           in Opponent Intelligence, confirm your lineup, and check pitcher availability before first pitch.</p>
           <div class="quick-actions">
-            <a class="btn btn-primary" href="#live"><i data-icon="activity"></i> Start Live Tracker</a>
+            <a class="btn btn-primary" href="#live-hitting"><i data-icon="activity"></i> Start Live Tracker</a>
             <a class="btn btn-ghost" href="#opponents"><i data-icon="search"></i> View Scouting Report</a>
             <a class="btn btn-ghost" href="#schedule"><i data-icon="calendar"></i> Full Schedule</a>
           </div>
@@ -117,6 +121,8 @@ const Views = {
   },
 
   "player-stats"() {
+    const hitters = DATA.hitting.map(computeHitStats);
+    const pitchers = DATA.pitching.map(computePitchStats);
     return `
       <div class="tabs" id="statsTabs">
         <button class="tab active" data-tab="hitting">Hitting</button>
@@ -125,32 +131,48 @@ const Views = {
       <div id="statsTabPanels">
         <div data-panel="hitting">
           ${card(null, `
-            <table class="table">
-              <thead><tr><th>Player</th><th>AB</th><th>H</th><th>HR</th><th>RBI</th><th>AVG</th><th>OBP</th><th>SLG</th></tr></thead>
+            <div class="table-scroll">
+            <table class="table table-compact">
+              <thead><tr>
+                <th>Player</th><th>G</th><th>PA</th><th>AB</th><th>R</th><th>H</th><th>2B</th><th>3B</th><th>HR</th>
+                <th>RBI</th><th>BB</th><th>SO</th><th>SB</th><th>CS</th><th>HBP</th>
+                <th>AVG</th><th>OBP</th><th>SLG</th><th>OPS</th>
+              </tr></thead>
               <tbody>
-                ${DATA.hitting.map(p => `
+                ${hitters.map(p => `
                   <tr>
                     <td><strong>${p.name}</strong></td>
-                    <td>${p.ab}</td><td>${p.h}</td><td>${p.hr}</td><td>${p.rbi}</td>
-                    <td>${p.avg.toFixed(3)}</td><td>${p.obp.toFixed(3)}</td><td>${p.slg.toFixed(3)}</td>
+                    <td>${p.g}</td><td>${p.pa}</td><td>${p.ab}</td><td>${p.r}</td><td>${p.h}</td>
+                    <td>${p.doubles}</td><td>${p.triples}</td><td>${p.hr}</td><td>${p.rbi}</td>
+                    <td>${p.bb}</td><td>${p.so}</td><td>${p.sb}</td><td>${p.cs}</td><td>${p.hbp}</td>
+                    <td>${p.avg.toFixed(3)}</td><td>${p.obp.toFixed(3)}</td><td>${p.slg.toFixed(3)}</td><td>${p.ops.toFixed(3)}</td>
                   </tr>`).join("")}
               </tbody>
             </table>
+            </div>
           `)}
         </div>
         <div data-panel="pitching" hidden>
           ${card(null, `
-            <table class="table">
-              <thead><tr><th>Player</th><th>IP</th><th>W</th><th>L</th><th>ERA</th><th>SO</th><th>BB</th><th>WHIP</th></tr></thead>
+            <div class="table-scroll">
+            <table class="table table-compact">
+              <thead><tr>
+                <th>Player</th><th>G</th><th>GS</th><th>W</th><th>L</th><th>SV</th><th>IP</th>
+                <th>H</th><th>R</th><th>ER</th><th>HR</th><th>BB</th><th>SO</th><th>HBP</th>
+                <th>ERA</th><th>WHIP</th><th>K/9</th><th>BB/9</th><th>FIP</th>
+              </tr></thead>
               <tbody>
-                ${DATA.pitching.map(p => `
+                ${pitchers.map(p => `
                   <tr>
                     <td><strong>${p.name}</strong></td>
-                    <td>${p.ip}</td><td>${p.w}</td><td>${p.l}</td>
-                    <td>${p.era.toFixed(2)}</td><td>${p.so}</td><td>${p.bb}</td><td>${p.whip.toFixed(2)}</td>
+                    <td>${p.g}</td><td>${p.gs}</td><td>${p.w}</td><td>${p.l}</td><td>${p.sv}</td>
+                    <td>${p.ip.toFixed(1)}</td><td>${p.h}</td><td>${p.r}</td><td>${p.er}</td><td>${p.hr}</td>
+                    <td>${p.bb}</td><td>${p.so}</td><td>${p.hbp}</td>
+                    <td>${p.era.toFixed(2)}</td><td>${p.whip.toFixed(2)}</td><td>${p.k9.toFixed(2)}</td><td>${p.bb9.toFixed(2)}</td><td>${p.fip.toFixed(2)}</td>
                   </tr>`).join("")}
               </tbody>
             </table>
+            </div>
           `)}
         </div>
       </div>
@@ -180,7 +202,7 @@ const Views = {
     `);
   },
 
-  live() {
+  "live-hitting"() {
     return `
       <div class="scoreboard">
         <div class="score-team">
@@ -197,36 +219,95 @@ const Views = {
         </div>
       </div>
 
-      <div class="grid-2">
-        ${card("Log an At-Bat", `
-          <div class="atbat-form">
-            <select id="atbatPlayer">
-              ${DATA.roster.map(p => `<option>${p.name}</option>`).join("")}
-            </select>
-            <div class="chip-row" id="atbatOutcomes">
-              ${["1B","2B","3B","HR","BB","K","Out","FC"].map(o => `<button class="chip" data-outcome="${o}">${o}</button>`).join("")}
-            </div>
-            <button class="btn btn-primary" id="logAtBatBtn"><i data-icon="check"></i> Log Result</button>
+      ${card("Pitch Sequence", `
+        <p class="muted tracker-hint">Track every pitch of the at-bat: pitch type, ball/strike call, and whether the batter swung. A walk or strikeout finalizes the at-bat automatically.</p>
+        <div id="pitchSeqCount" class="pitch-seq-count">Count: 0-0 · 0 pitches</div>
+        <div class="pitch-seq-grid" id="pitchSeqSlots"></div>
+        <div class="pitch-seq-actions">
+          <button class="btn btn-ghost btn-sm" id="addPitchSlotBtn"><i data-icon="plus"></i> Add Pitch</button>
+          <div class="chip-row" id="quickOutcomeChips">
+            ${["BB", "K", "HBP"].map((o) => `<button class="chip" data-outcome="${o}">${o}</button>`).join("")}
           </div>
-        `)}
+        </div>
+      `)}
 
-        ${card("Play-by-Play", `<ul class="pbp-list" id="pbpList"><li class="muted">No at-bats logged yet this session.</li></ul>`)}
+      ${card("Spray Chart — Log the At-Bat", `
+        <div class="tracker-toolbar">
+          <select id="sprayBatterFilter">
+            ${DATA.hitting.map((p) => `<option value="${p.name}">${p.name}</option>`).join("")}
+          </select>
+          <div class="chip-row" id="hitTypeChips">
+            ${DATA.hitTypes.map((t) => `<button class="chip hit-chip" data-type="${t.key}">${t.label}</button>`).join("")}
+          </div>
+          <button class="btn btn-ghost btn-sm" id="clearHitLogBtn"><i data-icon="refresh-cw"></i> Clear</button>
+        </div>
+        <p class="muted tracker-hint">Pick the current batter, choose a result, then click where the ball landed to finalize the at-bat.</p>
+        <div class="tracker-layout">
+          <div class="field-wrap" id="sprayFieldWrap"></div>
+          <div class="tracker-side">
+            <div id="sprayStats"></div>
+            <ul class="tracker-legend" id="sprayLegend"></ul>
+          </div>
+        </div>
+      `)}
+
+      ${card("Play-by-Play", `<ul class="pbp-list" id="pbpList"><li class="muted">No at-bats logged yet this session.</li></ul>`)}
+    `;
+  },
+
+  "live-pitching"() {
+    return `
+      <div class="scoreboard">
+        <div class="score-team">
+          <p class="score-name">${DATA.team.name}</p>
+          <p class="score-value" id="homeScore">4</p>
+        </div>
+        <div class="score-meta">
+          <p class="inning">Top 6th</p>
+          <p class="muted">vs ${DATA.team.nextGame.opponent}</p>
+        </div>
+        <div class="score-team">
+          <p class="score-name">${DATA.team.nextGame.opponent}</p>
+          <p class="score-value" id="awayScore">3</p>
+        </div>
       </div>
+
+      ${card("Pitch Tracker", `
+        <div class="tracker-toolbar">
+          <select id="pitchPitcherFilter">
+            ${DATA.pitching.map((p) => `<option value="${p.name}">${p.name}</option>`).join("")}
+          </select>
+          <div class="chip-row" id="pitchTypeChips">
+            ${DATA.pitchTypes.map((t) => `<button class="chip pitch-chip" data-type="${t.key}">${t.key}</button>`).join("")}
+          </div>
+          <label class="pitch-speed-field">
+            <span>Speed (mph)</span>
+            <input type="number" id="pitchSpeedInput" min="40" max="105" placeholder="e.g. 88" />
+          </label>
+          <button class="btn btn-ghost btn-sm" id="clearPitchLogBtn"><i data-icon="refresh-cw"></i> Clear</button>
+        </div>
+        <p class="muted tracker-hint">Select the pitcher, pitch type, and radar speed, then click where the pitch crossed the plate.</p>
+        <div class="tracker-layout">
+          <div class="zone-wrap" id="pitchZoneWrap"></div>
+          <div class="tracker-side">
+            <div id="pitchStats"></div>
+            <ul class="tracker-legend" id="pitchLegend"></ul>
+          </div>
+        </div>
+      `)}
+
+      ${card("Pitch-by-Pitch Log", `<ul class="pbp-list" id="pitchPbpList"><li class="muted">No pitches logged yet this session.</li></ul>`)}
     `;
   },
 
   hitting() {
-    const max = Math.max(...DATA.hitting.map(p => p.avg));
     return `
-      ${card("Team Hitting Leaders", `
-        <div class="bar-chart">
-          ${DATA.hitting.map(p => `
-            <div class="bar-row">
-              <span class="bar-label">${p.name}</span>
-              <div class="bar-track"><div class="bar-fill" style="width:${(p.avg/max*100).toFixed(0)}%"></div></div>
-              <span class="bar-value">${p.avg.toFixed(3)}</span>
-            </div>`).join("")}
+      ${card("Hitting Intelligence Leaders", `
+        <div class="leaderboard-toolbar">
+          <label for="hitStatSelect">Rank by</label>
+          <select id="hitStatSelect"></select>
         </div>
+        <div class="bar-chart" id="hitLeaderboardChart"></div>
       `)}
 
       ${card("Spray Chart", `
@@ -253,17 +334,13 @@ const Views = {
   },
 
   pitching() {
-    const max = Math.max(...DATA.pitching.map(p => p.so));
     return `
-      ${card("Strikeout Leaders", `
-        <div class="bar-chart">
-          ${DATA.pitching.map(p => `
-            <div class="bar-row">
-              <span class="bar-label">${p.name}</span>
-              <div class="bar-track"><div class="bar-fill bar-fill-alt" style="width:${(p.so/max*100).toFixed(0)}%"></div></div>
-              <span class="bar-value">${p.so} SO</span>
-            </div>`).join("")}
+      ${card("Pitching Intelligence Leaders", `
+        <div class="leaderboard-toolbar">
+          <label for="pitchStatSelect">Rank by</label>
+          <select id="pitchStatSelect"></select>
         </div>
+        <div class="bar-chart" id="pitchLeaderboardChart"></div>
       `)}
 
       ${card("Pitch Location Tracker", `

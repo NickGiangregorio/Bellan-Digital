@@ -63,7 +63,8 @@ const PitchTracker = (() => {
 
   function init(root) {
     selectedType = DATA.pitchTypes[0].key;
-    filterPitcher = "all";
+    const pitcherFilterEl = root.querySelector("#pitchPitcherFilter");
+    filterPitcher = pitcherFilterEl.value || "all";
     root.querySelector("#pitchZoneWrap").innerHTML = svgSkeleton();
 
     const chips = root.querySelectorAll(".pitch-chip");
@@ -84,7 +85,11 @@ const PitchTracker = (() => {
       const pitcherFilter = root.querySelector("#pitchPitcherFilter").value;
       const pitcher = pitcherFilter === "all" ? (DATA.pitching[0] ? DATA.pitching[0].name : "Unknown") : pitcherFilter;
       const baseSpeed = { FB: 87, CB: 70, SL: 79, CH: 75 }[selectedType] || 80;
-      DATA.pitchLog.push({ pitcher, type: selectedType, x, y, speed: baseSpeed + Math.round(Math.random() * 4 - 2) });
+      // A live-tracker speed input (if present on this view) overrides the randomized demo speed.
+      const speedInput = root.querySelector("#pitchSpeedInput");
+      const manualSpeed = speedInput ? Number(speedInput.value) : NaN;
+      const speed = manualSpeed > 0 ? Math.round(manualSpeed) : baseSpeed + Math.round(Math.random() * 4 - 2);
+      DATA.pitchLog.push({ pitcher, type: selectedType, x, y, speed });
       renderDynamic(root);
     });
 
@@ -168,7 +173,8 @@ const SprayChart = (() => {
 
   function init(root) {
     selectedType = DATA.hitTypes[0].key;
-    filterBatter = "all";
+    const batterFilterEl = root.querySelector("#sprayBatterFilter");
+    filterBatter = batterFilterEl.value || "all";
     root.querySelector("#sprayFieldWrap").innerHTML = fieldSkeleton();
 
     const chips = root.querySelectorAll(".hit-chip");
@@ -204,6 +210,151 @@ const SprayChart = (() => {
     });
 
     renderDynamic(root);
+  }
+
+  return { init };
+})();
+
+/* Seven-slot (expandable) pitch-sequence tracker used by the Live Hitting Tracker.
+   Tracks pitch type, ball/strike call, and swing for every pitch of the current
+   at-bat, derives the live count, and auto-finalizes on a walk or strikeout. */
+const PitchSequence = (() => {
+  let slots = [];
+  let onAutoFinalize = null;
+  let rootEl = null;
+
+  function freshSlots(n = 7) {
+    return Array.from({ length: n }, () => ({ type: null, call: null, swung: false }));
+  }
+
+  function countSummary() {
+    const balls = slots.filter((s) => s.call === "Ball").length;
+    const strikes = slots.filter((s) => s.call === "Strike").length;
+    const pitches = slots.filter((s) => s.call).length;
+    return { balls, strikes, pitches };
+  }
+
+  function slotMarkup(slot, i) {
+    return `
+      <div class="pitch-slot" data-slot="${i}">
+        <span class="pitch-slot-num">${i + 1}</span>
+        <div class="chip-row pitch-slot-types">
+          ${DATA.pitchTypes.map((t) => `<button type="button" class="chip chip-sm pitch-chip${slot.type === t.key ? " chip-selected" : ""}" style="--chip-color:${t.color}" data-slot="${i}" data-type="${t.key}">${t.key}</button>`).join("")}
+        </div>
+        <div class="chip-row pitch-slot-call">
+          <button type="button" class="chip chip-sm call-chip call-ball${slot.call === "Ball" ? " chip-selected" : ""}" data-slot="${i}" data-call="Ball">Ball</button>
+          <button type="button" class="chip chip-sm call-chip call-strike${slot.call === "Strike" ? " chip-selected" : ""}" data-slot="${i}" data-call="Strike">Strike</button>
+        </div>
+        <label class="pitch-slot-swing">
+          <input type="checkbox" class="swing-check" data-slot="${i}" ${slot.swung ? "checked" : ""} /> Swung
+        </label>
+      </div>`;
+  }
+
+  function render() {
+    rootEl.querySelector("#pitchSeqSlots").innerHTML = slots.map(slotMarkup).join("");
+    const { balls, strikes, pitches } = countSummary();
+    rootEl.querySelector("#pitchSeqCount").textContent =
+      `Count: ${Math.min(balls, 4)}-${Math.min(strikes, 3)} · ${pitches} pitch${pitches === 1 ? "" : "es"}`;
+    wireSlotEvents();
+  }
+
+  function wireSlotEvents() {
+    rootEl.querySelectorAll(".pitch-slot-types .pitch-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        slots[Number(chip.dataset.slot)].type = chip.dataset.type;
+        render();
+      });
+    });
+    rootEl.querySelectorAll(".call-chip").forEach((chip) => {
+      chip.addEventListener("click", () => {
+        slots[Number(chip.dataset.slot)].call = chip.dataset.call;
+        render();
+        checkAutoFinalize();
+      });
+    });
+    rootEl.querySelectorAll(".swing-check").forEach((box) => {
+      box.addEventListener("change", () => {
+        slots[Number(box.dataset.slot)].swung = box.checked;
+      });
+    });
+  }
+
+  function checkAutoFinalize() {
+    const { balls, strikes } = countSummary();
+    if (strikes >= 3) {
+      if (typeof onAutoFinalize === "function") onAutoFinalize("K");
+      reset();
+    } else if (balls >= 4) {
+      if (typeof onAutoFinalize === "function") onAutoFinalize("BB");
+      reset();
+    }
+  }
+
+  function addSlot() {
+    slots.push({ type: null, call: null, swung: false });
+    render();
+  }
+
+  function reset() {
+    slots = freshSlots(7);
+    render();
+  }
+
+  function init(root, opts = {}) {
+    rootEl = root;
+    onAutoFinalize = opts.onAutoFinalize || null;
+    slots = freshSlots(7);
+    root.querySelector("#addPitchSlotBtn").addEventListener("click", addSlot);
+    render();
+  }
+
+  return { init, reset };
+})();
+
+/* Generic toggleable stat leaderboard: fills a <select> from a stat-defs list and
+   redraws a bar chart (sorted + scaled so the current leader gets the longest bar)
+   whenever the selection changes. Used by the Hitting/Pitching Intelligence pages. */
+const StatLeaders = (() => {
+  function barWidths(values, lowerIsBetter) {
+    const max = Math.max(...values);
+    const min = Math.min(...values);
+    return values.map((v) => {
+      if (lowerIsBetter) {
+        const range = max - min;
+        return range > 0 ? ((max - v) / range) * 100 : 100;
+      }
+      return max > 0 ? (v / max) * 100 : 0;
+    });
+  }
+
+  function init(root, opts) {
+    const { selectId, chartId, players, computeFn, defs, barClass } = opts;
+    const selectEl = root.querySelector(selectId);
+    const chartEl = root.querySelector(chartId);
+    selectEl.innerHTML = defs.map((d) => `<option value="${d.key}">${d.label}</option>`).join("");
+
+    function draw() {
+      const def = defs.find((d) => d.key === selectEl.value) || defs[0];
+      const computed = players.map(computeFn);
+      const values = computed.map((p) => Number(p[def.key]) || 0);
+      const widths = barWidths(values, def.lowerIsBetter);
+      const rows = computed
+        .map((p, i) => ({ p, v: values[i], w: widths[i] }))
+        .sort((a, b) => (def.lowerIsBetter ? a.v - b.v : b.v - a.v));
+
+      chartEl.innerHTML = rows
+        .map(({ p, v, w }) => `
+          <div class="bar-row">
+            <span class="bar-label">${p.name}</span>
+            <div class="bar-track"><div class="bar-fill ${barClass || ""}" style="width:${w.toFixed(0)}%"></div></div>
+            <span class="bar-value">${def.decimals > 0 ? v.toFixed(def.decimals) : Math.round(v)}</span>
+          </div>`)
+        .join("");
+    }
+
+    selectEl.addEventListener("change", draw);
+    draw();
   }
 
   return { init };

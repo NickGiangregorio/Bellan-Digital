@@ -117,42 +117,96 @@ function wireViewInteractions(view) {
     if (btn) btn.addEventListener("click", () => showToast("Add Player form would open here."));
   }
 
-  if (view === "live") {
-    const chips = document.querySelectorAll("#atbatOutcomes .chip");
-    let selected = null;
-    chips.forEach((chip) => {
-      chip.addEventListener("click", () => {
-        chips.forEach((c) => c.classList.remove("chip-selected"));
-        chip.classList.add("chip-selected");
-        selected = chip.dataset.outcome;
-      });
-    });
-    document.getElementById("logAtBatBtn").addEventListener("click", () => {
-      const player = document.getElementById("atbatPlayer").value;
-      if (!selected) {
-        showToast("Pick an outcome before logging the at-bat.");
-        return;
-      }
-      const list = document.getElementById("pbpList");
+  if (view === "live-hitting") {
+    const list = document.getElementById("pbpList");
+
+    function logPlay(batter, outcome) {
       if (list.querySelector(".muted")) list.innerHTML = "";
       const li = document.createElement("li");
-      li.innerHTML = `<strong>${player}</strong> — ${selected}`;
+      li.innerHTML = `<strong>${batter}</strong> — ${outcome}`;
       list.prepend(li);
-      if (["HR", "1B", "2B", "3B", "BB"].includes(selected)) {
+      if (outcome === "HR") {
         const scoreEl = document.getElementById("homeScore");
-        if (selected === "HR") scoreEl.textContent = Number(scoreEl.textContent) + 1;
+        scoreEl.textContent = Number(scoreEl.textContent) + 1;
       }
-      chips.forEach((c) => c.classList.remove("chip-selected"));
-      selected = null;
+    }
+
+    function currentBatter() {
+      const sel = document.getElementById("sprayBatterFilter");
+      return sel ? sel.value : (DATA.hitting[0] ? DATA.hitting[0].name : "Batter");
+    }
+
+    PitchSequence.init(contentEl, {
+      onAutoFinalize: (outcome) => {
+        const batter = currentBatter();
+        const label = outcome === "BB" ? "Walk" : "Strikeout";
+        logPlay(batter, label);
+        showToast(`${batter} ${outcome === "BB" ? "walks" : "strikes out"} — at-bat finalized.`);
+      },
     });
+
+    SprayChart.init(contentEl);
+
+    const fieldSvg = contentEl.querySelector("#sprayFieldSvg");
+    if (fieldSvg) {
+      fieldSvg.addEventListener("click", () => {
+        const last = DATA.hitLog[DATA.hitLog.length - 1];
+        if (last) logPlay(last.batter, last.type);
+        PitchSequence.reset();
+      });
+    }
+
+    const quickChips = contentEl.querySelectorAll("#quickOutcomeChips .chip");
+    const quickLabels = { BB: "Walk", K: "Strikeout", HBP: "Hit By Pitch" };
+    quickChips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        const batter = currentBatter();
+        const outcome = chip.dataset.outcome;
+        logPlay(batter, quickLabels[outcome] || outcome);
+        PitchSequence.reset();
+      });
+    });
+  }
+
+  if (view === "live-pitching") {
+    const list = document.getElementById("pitchPbpList");
+    PitchTracker.init(contentEl);
+
+    const zoneSvg = contentEl.querySelector("#pitchZoneSvg");
+    if (zoneSvg) {
+      zoneSvg.addEventListener("click", () => {
+        const last = DATA.pitchLog[DATA.pitchLog.length - 1];
+        if (!last) return;
+        const typeDef = DATA.pitchTypes.find((t) => t.key === last.type);
+        if (list.querySelector(".muted")) list.innerHTML = "";
+        const li = document.createElement("li");
+        li.innerHTML = `<strong>${last.pitcher}</strong> — ${typeDef ? typeDef.label : last.type}${last.speed ? ` · ${last.speed} mph` : ""}`;
+        list.prepend(li);
+      });
+    }
   }
 
   if (view === "pitching") {
     PitchTracker.init(contentEl);
+    StatLeaders.init(contentEl, {
+      selectId: "#pitchStatSelect",
+      chartId: "#pitchLeaderboardChart",
+      players: DATA.pitching,
+      computeFn: computePitchStats,
+      defs: DATA.pitchingStatDefs,
+      barClass: "bar-fill-alt",
+    });
   }
 
   if (view === "hitting") {
     SprayChart.init(contentEl);
+    StatLeaders.init(contentEl, {
+      selectId: "#hitStatSelect",
+      chartId: "#hitLeaderboardChart",
+      players: DATA.hitting,
+      computeFn: computeHitStats,
+      defs: DATA.hittingStatDefs,
+    });
   }
 
   if (view === "settings") {
