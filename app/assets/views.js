@@ -217,30 +217,76 @@ const Views = {
 
   hitting() {
     const max = Math.max(...DATA.hitting.map(p => p.avg));
-    return card("Team Hitting Leaders", `
-      <div class="bar-chart">
-        ${DATA.hitting.map(p => `
-          <div class="bar-row">
-            <span class="bar-label">${p.name}</span>
-            <div class="bar-track"><div class="bar-fill" style="width:${(p.avg/max*100).toFixed(0)}%"></div></div>
-            <span class="bar-value">${p.avg.toFixed(3)}</span>
-          </div>`).join("")}
-      </div>
-    `);
+    return `
+      ${card("Team Hitting Leaders", `
+        <div class="bar-chart">
+          ${DATA.hitting.map(p => `
+            <div class="bar-row">
+              <span class="bar-label">${p.name}</span>
+              <div class="bar-track"><div class="bar-fill" style="width:${(p.avg/max*100).toFixed(0)}%"></div></div>
+              <span class="bar-value">${p.avg.toFixed(3)}</span>
+            </div>`).join("")}
+        </div>
+      `)}
+
+      ${card("Spray Chart", `
+        <div class="tracker-toolbar">
+          <select id="sprayBatterFilter">
+            <option value="all">All Batters</option>
+            ${DATA.hitting.map(p => `<option value="${p.name}">${p.name}</option>`).join("")}
+          </select>
+          <div class="chip-row" id="hitTypeChips">
+            ${DATA.hitTypes.map(t => `<button class="chip hit-chip" data-type="${t.key}">${t.label}</button>`).join("")}
+          </div>
+          <button class="btn btn-ghost btn-sm" id="clearHitLogBtn"><i data-icon="refresh-cw"></i> Clear</button>
+        </div>
+        <p class="muted tracker-hint">Pick a result, then click the field where the ball landed to build the spray chart.</p>
+        <div class="tracker-layout">
+          <div class="field-wrap" id="sprayFieldWrap"></div>
+          <div class="tracker-side">
+            <div id="sprayStats"></div>
+            <ul class="tracker-legend" id="sprayLegend"></ul>
+          </div>
+        </div>
+      `)}
+    `;
   },
 
   pitching() {
     const max = Math.max(...DATA.pitching.map(p => p.so));
-    return card("Strikeout Leaders", `
-      <div class="bar-chart">
-        ${DATA.pitching.map(p => `
-          <div class="bar-row">
-            <span class="bar-label">${p.name}</span>
-            <div class="bar-track"><div class="bar-fill bar-fill-alt" style="width:${(p.so/max*100).toFixed(0)}%"></div></div>
-            <span class="bar-value">${p.so} SO</span>
-          </div>`).join("")}
-      </div>
-    `);
+    return `
+      ${card("Strikeout Leaders", `
+        <div class="bar-chart">
+          ${DATA.pitching.map(p => `
+            <div class="bar-row">
+              <span class="bar-label">${p.name}</span>
+              <div class="bar-track"><div class="bar-fill bar-fill-alt" style="width:${(p.so/max*100).toFixed(0)}%"></div></div>
+              <span class="bar-value">${p.so} SO</span>
+            </div>`).join("")}
+        </div>
+      `)}
+
+      ${card("Pitch Location Tracker", `
+        <div class="tracker-toolbar">
+          <select id="pitchPitcherFilter">
+            <option value="all">All Pitchers</option>
+            ${DATA.pitching.map(p => `<option value="${p.name}">${p.name}</option>`).join("")}
+          </select>
+          <div class="chip-row" id="pitchTypeChips">
+            ${DATA.pitchTypes.map(t => `<button class="chip pitch-chip" data-type="${t.key}">${t.key}</button>`).join("")}
+          </div>
+          <button class="btn btn-ghost btn-sm" id="clearPitchLogBtn"><i data-icon="refresh-cw"></i> Clear</button>
+        </div>
+        <p class="muted tracker-hint">Select a pitch type, then click inside the zone to log exactly where it crossed the plate.</p>
+        <div class="tracker-layout">
+          <div class="zone-wrap" id="pitchZoneWrap"></div>
+          <div class="tracker-side">
+            <div id="pitchStats"></div>
+            <ul class="tracker-legend" id="pitchLegend"></ul>
+          </div>
+        </div>
+      `)}
+    `;
   },
 
   "opponent-rosters"() {

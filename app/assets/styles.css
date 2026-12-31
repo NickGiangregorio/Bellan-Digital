@@ -328,6 +328,61 @@ input, select { font-family: inherit; }
 .bar-fill-alt { background: linear-gradient(90deg, #2563eb, #60a5fa); }
 .bar-value { font-size: 12.5px; text-align: right; color: var(--text-muted); font-weight: 600; }
 
+/* ===== Trackers (pitch location + spray chart) ===== */
+.tracker-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 6px; }
+.tracker-toolbar select {
+  padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--text); font-size: 13px;
+}
+.tracker-toolbar .chip-row { margin: 0; flex: 1; }
+.tracker-hint { margin: 10px 0 16px; }
+
+.tracker-layout { display: flex; gap: 22px; align-items: flex-start; flex-wrap: wrap; }
+.zone-wrap, .field-wrap { width: 260px; flex-shrink: 0; }
+.zone-svg, .field-svg { width: 100%; height: auto; border-radius: 12px; cursor: crosshair; display: block; }
+.tracker-side { flex: 1; min-width: 200px; display: flex; flex-direction: column; gap: 14px; }
+
+.pitch-chip, .hit-chip { display: inline-flex; align-items: center; gap: 0; }
+.pitch-chip::before, .hit-chip::before {
+  content: ""; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px;
+  background: var(--chip-color, var(--text-muted)); flex-shrink: 0;
+}
+.pitch-chip.chip-selected, .hit-chip.chip-selected {
+  background: var(--chip-color, var(--primary)); border-color: var(--chip-color, var(--primary)); color: #fff;
+}
+.pitch-chip.chip-selected::before, .hit-chip.chip-selected::before { background: #fff; }
+
+.tracker-mini-stats { display: flex; gap: 10px; }
+.tracker-mini-stats div {
+  flex: 1; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 10px;
+  padding: 10px 12px; text-align: center;
+}
+.tracker-mini-stats strong { display: block; font-size: 17px; font-weight: 800; }
+.tracker-mini-stats span { font-size: 10.5px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.04em; }
+
+.tracker-legend li {
+  display: flex; align-items: center; gap: 8px; padding: 7px 0; font-size: 13px;
+  border-bottom: 1px solid var(--border);
+}
+.tracker-legend li:last-child { border-bottom: none; }
+.tracker-legend strong { margin-left: auto; }
+.legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* Strike-zone SVG */
+.zone-outer { fill: var(--surface-alt); stroke: var(--border); stroke-width: 1.5; }
+.zone-box { fill: none; stroke: var(--text-muted); stroke-width: 2; }
+.zone-grid { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+.zone-caption { fill: var(--text-muted); font-size: 9px; text-anchor: middle; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* Field SVG */
+.field-sky { fill: var(--surface-alt); }
+.field-grass { fill: #4c8a52; }
+[data-theme="dark"] .field-grass { fill: #2f5c35; }
+.field-infield { fill: #c9a467; stroke: #fff; stroke-width: 1.5; }
+.field-foul-line { stroke: #fff; stroke-width: 2; fill: none; }
+.field-fence { stroke: #d4d8e0; stroke-width: 3; }
+.field-home { fill: #fff; stroke: #1c2433; stroke-width: 1; }
+
 /* ===== Reports ===== */
 .report-row { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-bottom: 1px solid var(--border); }
 .report-row:last-child { border-bottom: none; }

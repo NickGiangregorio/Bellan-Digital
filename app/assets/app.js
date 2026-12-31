@@ -147,6 +147,14 @@ function wireViewInteractions(view) {
     });
   }
 
+  if (view === "pitching") {
+    PitchTracker.init(contentEl);
+  }
+
+  if (view === "hitting") {
+    SprayChart.init(contentEl);
+  }
+
   if (view === "settings") {
     const toggle = document.getElementById("settingsThemeToggle");
     if (toggle) {
