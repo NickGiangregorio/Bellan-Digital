@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Get Access — Ahead in the Count</title>
+<meta name="description" content="Unlock the Ahead in the Count dashboard demo." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%23f59e0b%22 d=%22M12 2l10 10-10 10L2 12z%22/></svg>" />
+<link rel="stylesheet" href="assets/gate.css" />
+</head>
+<body>
+
+<header class="shell gate-nav">
+  <div class="gate-brand">
+    <svg class="gate-brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+      <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+      <circle cx="24" cy="24" r="6" fill="currentColor"/>
+    </svg>
+    <span>Ahead in the Count</span>
+  </div>
+  <a class="back-link" href="../index.html"><i data-icon="arrow-left"></i> Back to site</a>
+</header>
+
+<main>
+  <section class="gate-hero shell">
+    <span class="gate-badge"><i data-icon="lock"></i> Members-only demo</span>
+    <h1>The dashboard is reserved for program members.</h1>
+    <p>Ahead in the Count is currently invite-only while we onboard early programs. Start a free
+      trial or enter your access code below to preview the live dashboard.</p>
+
+    <div class="unlock-card">
+      <h2>Unlock the demo</h2>
+      <p class="muted">No credit card required for the preview — this is a concept demo.</p>
+      <form id="unlockForm">
+        <div class="unlock-field">
+          <i data-icon="mail"></i>
+          <input type="text" id="accessCode" placeholder="Access code or work email" />
+        </div>
+        <p class="unlock-error" id="unlockError"></p>
+        <button class="btn btn-primary" type="submit"><i data-icon="lock"></i> Unlock Dashboard</button>
+      </form>
+      <p class="unlock-hint">Any code works in this preview — it's a design concept, not a live product.</p>
+    </div>
+  </section>
+
+  <section class="pricing">
+    <div class="shell">
+      <div class="pricing-head">
+        <span class="eyebrow">Plans</span>
+        <h2>Pick a plan when early access opens.</h2>
+        <p class="muted">Placeholder pricing for concept purposes only — nothing is billed today.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <article class="price-card">
+          <p class="price-name">Starter</p>
+          <p class="price-cost">Free<span> / single team</span></p>
+          <ul class="price-list">
+            <li><i data-icon="check"></i> Roster &amp; schedule</li>
+            <li><i data-icon="check"></i> Live Game Tracker</li>
+            <li><i data-icon="check"></i> Basic player stats</li>
+          </ul>
+          <button class="btn btn-outline" data-start-trial>Try the preview</button>
+        </article>
+
+        <article class="price-card is-featured">
+          <span class="price-tag">Most popular</span>
+          <p class="price-name">Team</p>
+          <p class="price-cost">TBD<span> / season</span></p>
+          <ul class="price-list">
+            <li><i data-icon="check"></i> Everything in Starter</li>
+            <li><i data-icon="check"></i> Hitting &amp; Pitching Intelligence</li>
+            <li><i data-icon="check"></i> Opponent Scouting Reports</li>
+            <li><i data-icon="check"></i> Report Center exports</li>
+          </ul>
+          <button class="btn btn-primary" data-start-trial>Start free trial</button>
+        </article>
+
+        <article class="price-card">
+          <p class="price-name">Program</p>
+          <p class="price-cost">TBD<span> / org</span></p>
+          <ul class="price-list">
+            <li><i data-icon="check"></i> Everything in Team</li>
+            <li><i data-icon="check"></i> Multiple rosters &amp; staff seats</li>
+            <li><i data-icon="check"></i> AI Coaching Agents</li>
+            <li><i data-icon="check"></i> Coaching Standards controls</li>
+          </ul>
+          <button class="btn btn-outline" data-start-trial>Talk to us</button>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <p class="gate-disclaimer shell">This is a design concept. No real accounts, payments, or company information are involved.</p>
+</main>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/gate.js"></script>
+</body>
+</html>

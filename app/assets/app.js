@@ -1,5 +1,12 @@
 /* App shell: routing, theme, sidebar, and small interactive behaviors. */
 
+/* Gate check: this demo "paywall" is cosmetic (localStorage only, no real
+   backend), but we still enforce it here so a direct link to this page
+   bounces back to the access gate like the rest of the dashboard does. */
+if (localStorage.getItem("aitc-unlocked") !== "true") {
+  window.location.replace("./index.html");
+}
+
 const contentEl = document.getElementById("content");
 const pageTitleEl = document.getElementById("pageTitle");
 const navLinks = document.querySelectorAll(".nav-link");
@@ -75,7 +82,9 @@ document.getElementById("seasonSelect").addEventListener("change", (e) => {
 
 /* ---------- Sign out (cosmetic) ---------- */
 document.getElementById("signOutBtn").addEventListener("click", () => {
-  showToast("Signed out (demo only — no backend connected).");
+  showToast("Signed out — locking the dashboard again.");
+  localStorage.removeItem("aitc-unlocked");
+  setTimeout(() => window.location.assign("./index.html"), 500);
 });
 
 /* ---------- Toast helper ---------- */
