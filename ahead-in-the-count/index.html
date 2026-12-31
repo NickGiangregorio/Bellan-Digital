@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahead in the Count</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%23d97706%22 d=%22M12 2l10 10-10 10L2 12z%22/></svg>" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<div class="app" id="app">
+
+  <!-- Sidebar -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="url(#g)" opacity="0.25"/>
+        <circle cx="24" cy="24" r="6" fill="currentColor"/>
+        <defs>
+          <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d97706"/>
+            <stop offset="1" stop-color="#f59e0b"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <div class="brand-text">
+        <span class="brand-title">Ahead in the Count</span>
+        <span class="brand-sub">Performance Intelligence</span>
+      </div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-group">
+        <p class="nav-label">Workspace</p>
+        <a href="#overview" class="nav-link" data-view="overview"><i data-icon="grid"></i><span>Overview</span></a>
+        <a href="#team" class="nav-link" data-view="team"><i data-icon="users"></i><span>My Team</span></a>
+        <a href="#player-stats" class="nav-link" data-view="player-stats"><i data-icon="bar-chart"></i><span>Player Statistics</span></a>
+        <a href="#schedule" class="nav-link" data-view="schedule"><i data-icon="calendar"></i><span>Schedule</span></a>
+        <a href="#live" class="nav-link" data-view="live"><i data-icon="activity"></i><span>Live Game Tracker</span></a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">Intelligence</p>
+        <a href="#hitting" class="nav-link" data-view="hitting"><i data-icon="trending-up"></i><span>Hitting</span></a>
+        <a href="#pitching" class="nav-link" data-view="pitching"><i data-icon="target"></i><span>Pitching</span></a>
+        <a href="#opponent-rosters" class="nav-link" data-view="opponent-rosters"><i data-icon="list"></i><span>Opponent Rosters</span></a>
+        <a href="#opponents" class="nav-link" data-view="opponents"><i data-icon="search"></i><span>Opponent Intelligence</span></a>
+        <a href="#reports" class="nav-link" data-view="reports"><i data-icon="file"></i><span>Report Center</span></a>
+      </div>
+      <div class="nav-group">
+        <p class="nav-label">Program Settings</p>
+        <a href="#agents" class="nav-link" data-view="agents"><i data-icon="cpu"></i><span>Coaching Agents</span></a>
+        <a href="#standards" class="nav-link" data-view="standards"><i data-icon="shield"></i><span>Coaching Standards</span></a>
+        <a href="#settings" class="nav-link" data-view="settings"><i data-icon="settings"></i><span>Settings</span></a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="coach-chip">
+        <div class="avatar">JC</div>
+        <div>
+          <p class="coach-name">Coach Carter</p>
+          <p class="coach-role">Head Coach</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+  <!-- Main -->
+  <div class="main">
+    <header class="topbar">
+      <button class="icon-btn" id="menuToggle" aria-label="Toggle menu">
+        <i data-icon="menu"></i>
+      </button>
+      <h1 class="page-title" id="pageTitle">Overview</h1>
+
+      <div class="topbar-actions">
+        <select class="season-select" id="seasonSelect">
+          <option>All seasons</option>
+          <option>2026 season</option>
+          <option>2027 season</option>
+        </select>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle appearance">
+          <i data-icon="moon"></i>
+        </button>
+        <button class="icon-btn" id="signOutBtn" aria-label="Sign out">
+          <i data-icon="log-out"></i>
+        </button>
+      </div>
+    </header>
+
+    <main class="content" id="content">
+      <!-- Views are injected here by app.js -->
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/data.js"></script>
+<script src="assets/views.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

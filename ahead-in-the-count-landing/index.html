@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Ahead in the Count — Performance Intelligence for Baseball Programs</title>
+<meta name="description" content="A new-school performance intelligence platform for baseball programs. Live tracking, hitting & pitching analytics, opponent scouting, and AI coaching agents in one place." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%23f59e0b%22 d=%22M12 2l10 10-10 10L2 12z%22/></svg>" />
+<link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+
+<div class="noise"></div>
+
+<!-- ===== Nav ===== -->
+<header class="nav" id="nav">
+  <div class="shell nav-inner">
+    <a href="#top" class="brand">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="url(#g)" opacity="0.3"/>
+        <circle cx="24" cy="24" r="6" fill="currentColor"/>
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#fb923c"/></linearGradient></defs>
+      </svg>
+      <span>Ahead in the Count</span>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#preview">Product</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a class="btn btn-ghost btn-sm" href="#preview">See it in action</a>
+      <a class="btn btn-primary btn-sm" href="#waitlist">Get Early Access</a>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Toggle menu"><i data-icon="menu"></i></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-drawer" id="mobileDrawer">
+  <a href="#features">Features</a>
+  <a href="#how">How it works</a>
+  <a href="#preview">Product</a>
+  <a href="#faq">FAQ</a>
+  <a class="btn btn-primary" href="#waitlist">Get Early Access</a>
+</div>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="hero-glow hero-glow-1"></div>
+    <div class="hero-glow hero-glow-2"></div>
+    <div class="shell hero-inner">
+      <div class="hero-copy reveal">
+        <span class="badge"><i data-icon="zap"></i> Performance intelligence, built for dugouts</span>
+        <h1 class="hero-title">
+          Coach every <span class="text-gradient">at-bat</span> like<br class="br-lg" /> you've already seen it.
+        </h1>
+        <p class="hero-sub">
+          Live game tracking, hitting &amp; pitching intelligence, opponent scouting, and AI coaching
+          agents — unified in one fast, no-nonsense workspace for your whole program.
+        </p>
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="#waitlist">Get Early Access <i data-icon="arrow-right"></i></a>
+          <a class="btn btn-outline btn-lg" href="#preview"><i data-icon="play"></i> Watch the walkthrough</a>
+        </div>
+        <div class="hero-trust">
+          <div class="avatars">
+            <span></span><span></span><span></span><span></span>
+          </div>
+          <p>Built with coaches &amp; players, for programs that play to win.</p>
+        </div>
+      </div>
+
+      <div class="hero-visual reveal" data-delay="1">
+        <div class="float-card float-card-1">
+          <i data-icon="trending-up"></i>
+          <div><strong>.341</strong><span>Live AVG</span></div>
+        </div>
+        <div class="float-card float-card-2">
+          <i data-icon="target"></i>
+          <div><strong>2.18</strong><span>ERA</span></div>
+        </div>
+        <div class="mock-window">
+          <div class="mock-bar">
+            <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          </div>
+          <div class="mock-body">
+            <div class="mock-score">
+              <div><p class="mock-name">Diamondbacks</p><p class="mock-val">5</p></div>
+              <p class="mock-mid">Top 6th</p>
+              <div><p class="mock-name">Hawks</p><p class="mock-val">3</p></div>
+            </div>
+            <div class="mock-rows">
+              <div class="mock-row"><span>J. Ortiz</span><span class="mock-pill mock-pill-good">HR</span></div>
+              <div class="mock-row"><span>M. Webb</span><span class="mock-pill">1B</span></div>
+              <div class="mock-row"><span>D. Price</span><span class="mock-pill mock-pill-bad">K</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee">
+      <div class="marquee-track">
+        <span>LIVE GAME TRACKING</span><span>•</span><span>HITTING INTELLIGENCE</span><span>•</span>
+        <span>PITCHING ANALYTICS</span><span>•</span><span>OPPONENT SCOUTING</span><span>•</span>
+        <span>AI COACHING AGENTS</span><span>•</span><span>REPORT CENTER</span><span>•</span>
+        <span>LIVE GAME TRACKING</span><span>•</span><span>HITTING INTELLIGENCE</span><span>•</span>
+        <span>PITCHING ANALYTICS</span><span>•</span><span>OPPONENT SCOUTING</span><span>•</span>
+        <span>AI COACHING AGENTS</span><span>•</span><span>REPORT CENTER</span><span>•</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Logos / strip ===== -->
+  <section class="section-sm">
+    <div class="shell">
+      <p class="eyebrow-center reveal">One platform, every part of the scouting-to-scoreboard pipeline</p>
+    </div>
+  </section>
+
+  <!-- ===== Features (bento) ===== -->
+  <section id="features" class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">Features</span>
+        <h2>Everything your staff juggles, in one tab.</h2>
+        <p>Stop stitching together spreadsheets, group chats, and notebooks. Ahead in the Count brings
+          roster, stats, scouting, and strategy into a single connected system.</p>
+      </div>
+
+      <div class="bento reveal">
+        <article class="bento-card bento-lg">
+          <div class="bento-icon"><i data-icon="activity"></i></div>
+          <h3>Live Game Tracker</h3>
+          <p>Log every at-bat in real time and watch the scoreboard, pitch count, and stat lines update instantly — right from the dugout.</p>
+          <span class="bento-tag">Real-time</span>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon"><i data-icon="trending-up"></i></div>
+          <h3>Hitting Intelligence</h3>
+          <p>Spot hot streaks and slumps before they show up in the box score.</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon"><i data-icon="target"></i></div>
+          <h3>Pitching Analytics</h3>
+          <p>Track usage, rest days, and effectiveness pitch-type by pitch-type.</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon"><i data-icon="search"></i></div>
+          <h3>Opponent Intelligence</h3>
+          <p>Turn scouting notes into tendencies your lineup can actually use.</p>
+        </article>
+
+        <article class="bento-card bento-lg">
+          <div class="bento-icon"><i data-icon="cpu"></i></div>
+          <h3>AI Coaching Agents</h3>
+          <p>Purpose-built assistants that help set lineups, manage the bullpen, and flag who needs extra reps this week.</p>
+          <span class="bento-tag bento-tag-alt">AI-assisted</span>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon"><i data-icon="file"></i></div>
+          <h3>Report Center</h3>
+          <p>One-click reports for parents, players, and the rest of your staff.</p>
+        </article>
+
+        <article class="bento-card">
+          <div class="bento-icon"><i data-icon="shield"></i></div>
+          <h3>Coaching Standards</h3>
+          <p>Keep every assistant coach aligned to the same program philosophy.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== How it works ===== -->
+  <section id="how" class="section section-alt">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">How it works</span>
+        <h2>From first pitch to postgame report in three steps.</h2>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step">
+          <span class="step-num">01</span>
+          <h3>Set up your program</h3>
+          <p>Import your roster and schedule once — everything downstream connects automatically.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">02</span>
+          <h3>Track every game live</h3>
+          <p>Log at-bats as they happen and let the platform build the stat lines for you.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">03</span>
+          <h3>Coach with the data</h3>
+          <p>Pull scouting reports, lineup suggestions, and development notes in seconds, not hours.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Product preview ===== -->
+  <section id="preview" class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">Product preview</span>
+        <h2>A workspace that feels like it was built by coaches.</h2>
+        <p>Clean enough for gameday, deep enough for the film room.</p>
+      </div>
+
+      <div class="browser-frame reveal">
+        <div class="browser-bar">
+          <span class="dot dot-r"></span><span class="dot dot-y"></span><span class="dot dot-g"></span>
+          <span class="browser-url">aheadinthecount.app/overview</span>
+        </div>
+        <div class="browser-body">
+          <div class="preview-stats">
+            <div class="preview-stat"><i data-icon="flag"></i><div><strong>14-6</strong><span>Record</span></div></div>
+            <div class="preview-stat"><i data-icon="trending-up"></i><div><strong>W4</strong><span>Streak</span></div></div>
+            <div class="preview-stat"><i data-icon="bar-chart"></i><div><strong>.288</strong><span>Team AVG</span></div></div>
+            <div class="preview-stat"><i data-icon="clock"></i><div><strong>Jan 6</strong><span>Next game</span></div></div>
+          </div>
+          <div class="preview-chart">
+            <div class="preview-row"><span>J. Ortiz</span><div class="preview-track"><div class="preview-fill" style="width:92%"></div></div><span>.341</span></div>
+            <div class="preview-row"><span>D. Price</span><div class="preview-track"><div class="preview-fill" style="width:84%"></div></div><span>.312</span></div>
+            <div class="preview-row"><span>S. Patel</span><div class="preview-track"><div class="preview-fill" style="width:81%"></div></div><span>.301</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Metrics ===== -->
+  <section class="section-sm">
+    <div class="shell metrics reveal">
+      <div class="metric">
+        <p class="metric-value" data-count="10">0</p>
+        <p class="metric-label">modules in one workspace</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value"><span data-count="100">0</span>%</p>
+        <p class="metric-label">live during the game</p>
+      </div>
+      <div class="metric">
+        <p class="metric-value"><span data-count="0">0</span> min</p>
+        <p class="metric-label">spreadsheets required</p>
+      </div>
+    </div>
+    <p class="metrics-note shell">Illustrative example figures — not measured performance claims.</p>
+  </section>
+
+  <!-- ===== CTA banner ===== -->
+  <section class="cta-banner">
+    <div class="shell cta-inner reveal">
+      <h2>Built different. Built for dugouts.</h2>
+      <p>Be first to try Ahead in the Count when early access opens.</p>
+      <a class="btn btn-primary btn-lg" href="#waitlist">Get Early Access <i data-icon="arrow-right"></i></a>
+    </div>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section id="faq" class="section">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>Good to know.</h2>
+      </div>
+
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Who is Ahead in the Count for?</span>
+            <i data-icon="plus"></i>
+          </button>
+          <div class="faq-a"><p>Any baseball program that wants one place to track games, stats, scouting, and player development instead of juggling spreadsheets and group chats.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Do I need to be technical to use it?</span>
+            <i data-icon="plus"></i>
+          </button>
+          <div class="faq-a"><p>No. It's designed to be run from the dugout during a live game, not a laptop in an office.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>Can my assistant coaches use it too?</span>
+            <i data-icon="plus"></i>
+          </button>
+          <div class="faq-a"><p>Yes — Coaching Standards keeps every assistant aligned to the same program philosophy and process.</p></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q">
+            <span>When can I get access?</span>
+            <i data-icon="plus"></i>
+          </button>
+          <div class="faq-a"><p>We're onboarding programs in waves. Join the waitlist below and we'll reach out as spots open up.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Waitlist ===== -->
+  <section id="waitlist" class="section waitlist">
+    <div class="shell waitlist-inner reveal">
+      <span class="eyebrow">Early access</span>
+      <h2>Get ahead of the count.</h2>
+      <p>Drop your email and we'll let you know the moment your program can get in.</p>
+      <form class="waitlist-form" id="waitlistForm">
+        <div class="waitlist-field">
+          <i data-icon="mail"></i>
+          <input type="email" required placeholder="coach@yourprogram.com" id="waitlistEmail" />
+        </div>
+        <button class="btn btn-primary btn-lg" type="submit">Join the waitlist</button>
+      </form>
+      <p class="waitlist-note">No spam. Just a note when early access opens.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="shell footer-inner">
+    <a href="#top" class="brand brand-footer">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true">
+        <path d="M24 3 L45 24 L24 45 L3 24 Z" fill="none" stroke="currentColor" stroke-width="3"/>
+        <circle cx="24" cy="24" r="6" fill="currentColor"/>
+      </svg>
+      <span>Ahead in the Count</span>
+    </a>
+    <nav class="footer-links">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#preview">Product</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <p class="footer-note">A concept design. No company information represented.</p>
+  </div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script src="assets/icons.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
