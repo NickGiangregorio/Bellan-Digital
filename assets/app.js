@@ -20,18 +20,28 @@ function initNavScroll() {
 function initMobileDrawer() {
   const toggle = document.getElementById("navToggle");
   const drawer = document.getElementById("mobileDrawer");
-  toggle.addEventListener("click", () => {
-    const open = drawer.classList.toggle("is-open");
+
+  const setOpen = (open) => {
+    drawer.classList.toggle("is-open", open);
+    toggle.setAttribute("aria-expanded", String(open));
     toggle.innerHTML = `<i data-icon="${open ? "x" : "menu"}"></i>`;
     renderIcons(toggle);
+  };
+
+  toggle.addEventListener("click", () => {
+    setOpen(!drawer.classList.contains("is-open"));
   });
+
   drawer.querySelectorAll("a").forEach((a) =>
-    a.addEventListener("click", () => {
-      drawer.classList.remove("is-open");
-      toggle.innerHTML = `<i data-icon="menu"></i>`;
-      renderIcons(toggle);
-    })
+    a.addEventListener("click", () => setOpen(false))
   );
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && drawer.classList.contains("is-open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
 }
 
 /* ---------- Scroll reveal ---------- */

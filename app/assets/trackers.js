@@ -346,7 +346,7 @@ const StatLeaders = (() => {
       chartEl.innerHTML = rows
         .map(({ p, v, w }) => `
           <div class="bar-row">
-            <span class="bar-label">${p.name}</span>
+            <button type="button" class="player-link bar-label" data-player="${p.name}">${p.name}</button>
             <div class="bar-track"><div class="bar-fill ${barClass || ""}" style="width:${w.toFixed(0)}%"></div></div>
             <span class="bar-value">${def.decimals > 0 ? v.toFixed(def.decimals) : Math.round(v)}</span>
           </div>`)

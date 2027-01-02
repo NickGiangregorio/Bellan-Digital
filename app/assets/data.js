@@ -3,6 +3,8 @@
 const DATA = {
   team: {
     name: "Bellan Diamondbacks",
+    headCoach: "Coach Carter",
+    homeField: "Bellan Field #1",
     record: { wins: 14, losses: 6, ties: 0 },
     streak: "W4",
     division: "Metro League – 2nd place",
@@ -224,4 +226,77 @@ function computePitchStats(p) {
   const kbb = p.bb ? p.so / p.bb : p.so;
   const fip = ipReal ? (13 * p.hr + 3 * (p.bb + p.hbp) - 2 * p.so) / ipReal + 3.1 : 0;
   return { ...p, outs, ipReal, era, whip, k9, bb9, h9, hr9, kbb, fip };
+}
+
+/* ---- "AI Coaching Agent" insights, derived purely from the stats above.
+   These are simple rule-based summaries (not a real model) that power the
+   Overview insight cards and the topbar notification bell. ---- */
+function computeInsights() {
+  const hitters = DATA.hitting.map(computeHitStats);
+  const pitchers = DATA.pitching.map(computePitchStats);
+  const insights = [];
+
+  const topOps = [...hitters].sort((a, b) => b.ops - a.ops)[0];
+  if (topOps) {
+    insights.push({
+      agent: "Lineup Architect",
+      icon: "grid",
+      href: "#team",
+      title: `Bat ${topOps.name} near the top of the order`,
+      body: `Team-best ${topOps.ops.toFixed(3)} OPS this season (${topOps.avg.toFixed(3)} AVG / ${topOps.obp.toFixed(3)} OBP).`,
+    });
+  }
+
+  const bestArm = [...pitchers].sort((a, b) => a.era - b.era)[0];
+  if (bestArm) {
+    insights.push({
+      agent: "Bullpen Advisor",
+      icon: "activity",
+      href: "#pitching",
+      title: `${bestArm.name} is trusted for high-leverage innings`,
+      body: `${bestArm.ip.toFixed(1)} IP at a ${bestArm.era.toFixed(2)} ERA / ${bestArm.whip.toFixed(2)} WHIP this season.`,
+    });
+  }
+
+  const nextOpp = DATA.team.nextGame.opponent;
+  const scouting = DATA.opponentIntel.find((o) => o.team === nextOpp);
+  if (scouting) {
+    insights.push({
+      agent: "Scouting Analyst",
+      icon: "search",
+      href: "#opponents",
+      title: `${nextOpp} scouting report is ready`,
+      body: scouting.summary,
+    });
+  }
+
+  const needsReps = [...hitters].sort((a, b) => b.so / b.pa - a.so / a.pa)[0];
+  if (needsReps) {
+    insights.push({
+      agent: "Development Coach",
+      icon: "trending-up",
+      href: "#player-stats",
+      title: `${needsReps.name} could use extra reps`,
+      body: `Striking out in ${Math.round((needsReps.so / needsReps.pa) * 100)}% of plate appearances — worth focused BP time this week.`,
+    });
+  }
+
+  return insights;
+}
+
+function computeNotifications() {
+  const hitters = DATA.hitting.map(computeHitStats);
+  const pitchers = DATA.pitching.map(computePitchStats);
+  const hot = [...hitters].sort((a, b) => b.avg - a.avg)[0];
+  const workload = [...pitchers].sort((a, b) => b.ip - a.ip)[0];
+  const n = DATA.team.nextGame;
+  const compliance = DATA.reports.find((r) => r.type === "Compliance");
+
+  const items = [
+    { icon: "calendar", title: `Next game vs ${n.opponent}`, body: `${n.date} · ${n.time} · ${n.location}` },
+  ];
+  if (hot) items.push({ icon: "trending-up", title: `${hot.name} is hitting ${hot.avg.toFixed(3)}`, body: "Hot streak — consider moving up in the lineup." });
+  if (workload) items.push({ icon: "activity", title: `${workload.name} workload check`, body: `${workload.ip.toFixed(1)} IP logged this season — confirm rest days before the next start.` });
+  if (compliance) items.push({ icon: "file", title: compliance.title, body: `Updated ${compliance.date}.` });
+  return items;
 }

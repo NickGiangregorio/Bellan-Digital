@@ -5,6 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Ahead in the Count — Performance Intelligence for Baseball Programs</title>
 <meta name="description" content="A new-school performance intelligence platform for baseball programs. Live tracking, hitting & pitching analytics, opponent scouting, and AI coaching agents in one place." />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Ahead in the Count — Performance Intelligence for Baseball Programs" />
+<meta property="og:description" content="Live game tracking, hitting & pitching analytics, opponent scouting, and AI coaching agents — unified in one workspace for your whole program." />
+<meta property="og:image" content="assets/og-preview.svg" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Ahead in the Count — Performance Intelligence for Baseball Programs" />
+<meta name="twitter:description" content="Live game tracking, hitting & pitching analytics, opponent scouting, and AI coaching agents — unified in one workspace for your whole program." />
+<meta name="twitter:image" content="assets/og-preview.svg" />
+
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22><path fill=%22%23f59e0b%22 d=%22M12 2l10 10-10 10L2 12z%22/></svg>" />
 <link rel="stylesheet" href="assets/styles.css" />
 </head>
@@ -28,6 +38,7 @@
     <nav class="nav-links" id="navLinks">
       <a href="#features">Features</a>
       <a href="#how">How it works</a>
+      <a href="#compare">Compare</a>
       <a href="#preview">Product</a>
       <a href="#faq">FAQ</a>
     </nav>
@@ -35,14 +46,15 @@
     <div class="nav-actions">
       <a class="btn btn-ghost btn-sm" href="app/">Live Demo</a>
       <a class="btn btn-primary btn-sm" href="#waitlist">Get Early Access</a>
-      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Toggle menu"><i data-icon="menu"></i></button>
+      <button class="icon-btn nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="mobileDrawer"><i data-icon="menu"></i></button>
     </div>
   </div>
 </header>
 
-<div class="mobile-drawer" id="mobileDrawer">
+<div class="mobile-drawer" id="mobileDrawer" role="dialog" aria-modal="true" aria-label="Mobile menu">
   <a href="#features">Features</a>
   <a href="#how">How it works</a>
+  <a href="#compare">Compare</a>
   <a href="#preview">Product</a>
   <a href="#faq">FAQ</a>
   <a href="app/">Live Demo</a>
@@ -211,6 +223,41 @@
     </div>
   </section>
 
+  <!-- ===== Comparison ===== -->
+  <section id="compare" class="section section-alt">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why switch</span>
+        <h2>Spreadsheets were never built for gameday.</h2>
+        <p>Most programs stitch together a patchwork of tools. Ahead in the Count replaces all of it with one connected workspace.</p>
+      </div>
+
+      <div class="compare-grid reveal">
+        <div class="compare-col compare-col-old">
+          <h3>The old way</h3>
+          <ul class="compare-list">
+            <li><i data-icon="x"></i> Scorebook, spreadsheet, and group chat all out of sync</li>
+            <li><i data-icon="x"></i> Stats updated by hand, hours after the game</li>
+            <li><i data-icon="x"></i> Scouting notes buried in someone's notebook</li>
+            <li><i data-icon="x"></i> Assistant coaches improvising their own process</li>
+            <li><i data-icon="x"></i> Parent &amp; player reports built from scratch every time</li>
+          </ul>
+        </div>
+        <div class="compare-col compare-col-new">
+          <span class="compare-badge">Ahead in the Count</span>
+          <h3>The new way</h3>
+          <ul class="compare-list">
+            <li><i data-icon="check"></i> One live workspace for the whole program</li>
+            <li><i data-icon="check"></i> Stat lines update the moment the at-bat ends</li>
+            <li><i data-icon="check"></i> Opponent intel turned into usable tendencies</li>
+            <li><i data-icon="check"></i> Coaching Standards keep every assistant aligned</li>
+            <li><i data-icon="check"></i> Reports generated in one click, ready to share</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ===== Product preview ===== -->
   <section id="preview" class="section">
     <div class="shell">
@@ -244,6 +291,44 @@
         This is a static preview — <a href="app/">open the live demo</a> to click through the real dashboard
         (reserved for program members, free to preview).
       </p>
+    </div>
+  </section>
+
+  <!-- ===== Testimonials ===== -->
+  <section id="testimonials" class="section section-alt">
+    <div class="shell">
+      <div class="section-head reveal">
+        <span class="eyebrow">What coaches say</span>
+        <h2>Built around how coaches actually work.</h2>
+      </div>
+
+      <div class="testimonial-grid reveal">
+        <figure class="testimonial-card">
+          <div class="testimonial-quote"><i data-icon="quote"></i></div>
+          <blockquote>"I stopped rebuilding my lineup card every morning. It's all just there, already updated from last night's game."</blockquote>
+          <figcaption>
+            <span class="testimonial-avatar">RC</span>
+            <div><strong>Coach R. Castillo</strong><span>Varsity Head Coach</span></div>
+          </figcaption>
+        </figure>
+        <figure class="testimonial-card">
+          <div class="testimonial-quote"><i data-icon="quote"></i></div>
+          <blockquote>"Our assistant coaches finally pull from the same playbook. No more three different versions of the scouting report."</blockquote>
+          <figcaption>
+            <span class="testimonial-avatar">TM</span>
+            <div><strong>Coach T. Morrow</strong><span>Program Director</span></div>
+          </figcaption>
+        </figure>
+        <figure class="testimonial-card">
+          <div class="testimonial-quote"><i data-icon="quote"></i></div>
+          <blockquote>"Sending parents a clean report used to take me an hour. Now it's one click before I even leave the field."</blockquote>
+          <figcaption>
+            <span class="testimonial-avatar">JN</span>
+            <div><strong>Coach J. Nakamura</strong><span>JV Head Coach</span></div>
+          </figcaption>
+        </figure>
+      </div>
+      <p class="metrics-note shell">Illustrative quotes for this concept demo — not real customer testimonials.</p>
     </div>
   </section>
 

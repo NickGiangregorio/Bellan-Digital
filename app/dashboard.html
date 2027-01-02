@@ -59,9 +59,9 @@
 
     <div class="sidebar-footer">
       <div class="coach-chip">
-        <div class="avatar">JC</div>
+        <div class="avatar" id="coachAvatar">JC</div>
         <div>
-          <p class="coach-name">Coach Carter</p>
+          <p class="coach-name" id="coachNameDisplay">Coach Carter</p>
           <p class="coach-role">Head Coach</p>
         </div>
       </div>
@@ -78,12 +78,31 @@
       </button>
       <h1 class="page-title" id="pageTitle">Overview</h1>
 
+      <button class="search-trigger" id="searchTrigger" aria-label="Open command palette (Ctrl+K)">
+        <i data-icon="search"></i>
+        <span>Search players, views, opponents…</span>
+        <span class="kbd-hint"><kbd>Ctrl</kbd>+<kbd>K</kbd></span>
+      </button>
+
       <div class="topbar-actions">
         <select class="season-select" id="seasonSelect">
           <option>All seasons</option>
           <option>2026 season</option>
           <option>2027 season</option>
         </select>
+        <div class="notif-wrap">
+          <button class="icon-btn" id="notifToggle" aria-label="Notifications" aria-haspopup="true" aria-expanded="false">
+            <i data-icon="bell"></i>
+            <span class="notif-dot" id="notifDot" hidden></span>
+          </button>
+          <div class="notif-panel" id="notifPanel" hidden>
+            <div class="notif-panel-head">
+              <strong>Agent Alerts</strong>
+              <button class="link-btn" id="notifMarkAllBtn">Mark all read</button>
+            </div>
+            <ul class="notif-list" id="notifList"></ul>
+          </div>
+        </div>
         <button class="icon-btn" id="themeToggle" aria-label="Toggle appearance">
           <i data-icon="moon"></i>
         </button>
@@ -100,6 +119,23 @@
 </div>
 
 <div class="toast" id="toast"></div>
+
+<!-- Command palette (Ctrl/Cmd+K) -->
+<div class="palette-backdrop" id="paletteBackdrop" hidden>
+  <div class="palette" role="dialog" aria-modal="true" aria-label="Command palette">
+    <div class="palette-field">
+      <i data-icon="search"></i>
+      <input type="text" id="paletteInput" placeholder="Jump to a view, player, or opponent…" autocomplete="off" />
+      <kbd>Esc</kbd>
+    </div>
+    <ul class="palette-results" id="paletteResults"></ul>
+  </div>
+</div>
+
+<!-- Generic modal root (player profiles, agent chat, add player, reports) -->
+<div class="modal-backdrop" id="modalBackdrop" hidden>
+  <div class="modal" id="modalPanel" role="dialog" aria-modal="true"></div>
+</div>
 
 <script src="assets/icons.js"></script>
 <script src="assets/data.js"></script>

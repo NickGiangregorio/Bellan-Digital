@@ -73,12 +73,27 @@ const Views = {
             ${topPerformers.map((p,i) => `
               <li>
                 <span class="leader-rank">${i+1}</span>
-                <span class="leader-name">${p.name}</span>
+                <button type="button" class="player-link leader-name" data-player="${p.name}">${p.name}</button>
                 <span class="leader-value">${p.avg.toFixed(3)} AVG</span>
               </li>`).join("")}
           </ul>
         `)}
       </div>
+
+      ${card("Coaching Agent Insights", `
+        <p class="muted tracker-hint" style="margin:0 0 14px;">Quick reads from your AI coaching agents, based on this season's data.</p>
+        <ul class="insight-list">
+          ${computeInsights().map(i => `
+            <li class="insight-row">
+              <div class="insight-icon"><i data-icon="${i.icon}"></i></div>
+              <div class="insight-body">
+                <span class="insight-tag">${i.agent}</span>
+                <strong><a href="${i.href}">${i.title}</a></strong>
+                <p>${i.body}</p>
+              </div>
+            </li>`).join("")}
+        </ul>
+      `)}
 
       <div class="card">
         <div class="card-header"><h2>Welcome back, Coach</h2></div>
@@ -102,13 +117,14 @@ const Views = {
         <p class="muted">${DATA.roster.length} players · ${DATA.team.name}</p>
         <button class="btn btn-primary btn-sm" id="addPlayerBtn"><i data-icon="user-plus"></i> Add Player</button>
       </div>
+      <div class="table-scroll-auto">
       <table class="table">
         <thead><tr><th>#</th><th>Name</th><th>Position</th><th>Bats</th><th>Throws</th><th>Grad</th><th>AVG</th></tr></thead>
         <tbody>
           ${DATA.roster.map(p => `
             <tr>
               <td>${p.num}</td>
-              <td><strong>${p.name}</strong></td>
+              <td><button type="button" class="player-link" data-player="${p.name}"><strong>${p.name}</strong></button></td>
               <td>${p.pos}</td>
               <td>${p.bats}</td>
               <td>${p.throws}</td>
@@ -117,6 +133,7 @@ const Views = {
             </tr>`).join("")}
         </tbody>
       </table>
+      </div>
     `);
   },
 
@@ -141,7 +158,7 @@ const Views = {
               <tbody>
                 ${hitters.map(p => `
                   <tr>
-                    <td><strong>${p.name}</strong></td>
+                    <td><button type="button" class="player-link" data-player="${p.name}"><strong>${p.name}</strong></button></td>
                     <td>${p.g}</td><td>${p.pa}</td><td>${p.ab}</td><td>${p.r}</td><td>${p.h}</td>
                     <td>${p.doubles}</td><td>${p.triples}</td><td>${p.hr}</td><td>${p.rbi}</td>
                     <td>${p.bb}</td><td>${p.so}</td><td>${p.sb}</td><td>${p.cs}</td><td>${p.hbp}</td>
@@ -164,7 +181,7 @@ const Views = {
               <tbody>
                 ${pitchers.map(p => `
                   <tr>
-                    <td><strong>${p.name}</strong></td>
+                    <td><button type="button" class="player-link" data-player="${p.name}"><strong>${p.name}</strong></button></td>
                     <td>${p.g}</td><td>${p.gs}</td><td>${p.w}</td><td>${p.l}</td><td>${p.sv}</td>
                     <td>${p.ip.toFixed(1)}</td><td>${p.h}</td><td>${p.r}</td><td>${p.er}</td><td>${p.hr}</td>
                     <td>${p.bb}</td><td>${p.so}</td><td>${p.hbp}</td>
@@ -386,14 +403,14 @@ const Views = {
   reports() {
     return card("Generated Reports", `
       <ul class="report-list">
-        ${DATA.reports.map(r => `
+        ${DATA.reports.map((r, i) => `
           <li class="report-row">
             <div class="report-icon"><i data-icon="file"></i></div>
             <div class="report-meta">
               <strong>${r.title}</strong>
               <span class="muted">${r.type} · ${r.date}</span>
             </div>
-            <button class="btn btn-ghost btn-sm"><i data-icon="download"></i> Export</button>
+            <button class="btn btn-ghost btn-sm" data-export-report="${i}"><i data-icon="download"></i> Export</button>
           </li>`).join("")}
       </ul>
     `);
@@ -401,11 +418,11 @@ const Views = {
 
   agents() {
     return `<div class="grid-cards">
-      ${DATA.agents.map(a => card(null, `
+      ${DATA.agents.map((a, i) => card(null, `
         <div class="agent-icon"><i data-icon="${a.icon}"></i></div>
         <h3 class="agent-name">${a.name}</h3>
         <p class="muted">${a.desc}</p>
-        <button class="btn btn-ghost btn-sm"><i data-icon="send"></i> Chat</button>
+        <button class="btn btn-ghost btn-sm" data-agent-chat="${i}"><i data-icon="send"></i> Chat</button>
       `)).join("")}
     </div>`;
   },
@@ -426,10 +443,10 @@ const Views = {
     return `
       <div class="grid-2">
         ${card("Program Details", `
-          <label class="field"><span>Team name</span><input type="text" value="${DATA.team.name}" /></label>
-          <label class="field"><span>Head coach</span><input type="text" value="Coach Carter" /></label>
-          <label class="field"><span>Home field</span><input type="text" value="Bellan Field #1" /></label>
-          <button class="btn btn-primary btn-sm"><i data-icon="check"></i> Save Changes</button>
+          <label class="field"><span>Team name</span><input type="text" id="settingsTeamName" value="${DATA.team.name}" /></label>
+          <label class="field"><span>Head coach</span><input type="text" id="settingsHeadCoach" value="${DATA.team.headCoach}" /></label>
+          <label class="field"><span>Home field</span><input type="text" id="settingsHomeField" value="${DATA.team.homeField}" /></label>
+          <button class="btn btn-primary btn-sm" id="saveSettingsBtn"><i data-icon="check"></i> Save Changes</button>
         `)}
         ${card("Preferences", `
           <div class="switch-row"><span>Dark mode</span><input type="checkbox" id="settingsThemeToggle" /></div>
